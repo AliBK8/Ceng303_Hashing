@@ -1,0 +1,24 @@
+# derleme çıktı klasörleri
+bin/
+out/
+target/
+build/
+
+# IDE dosyaları
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# sistem dosyaları
+.DS_Store
+Thumbs.db
+
+# geçici/üretim dosyaları
+results_*.csv
+results.csv
+
+# (teslim için tek CSV tutacaksan)
+!results_final.csv
