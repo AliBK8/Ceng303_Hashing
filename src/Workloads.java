@@ -136,7 +136,7 @@ public class Workloads {
     }
 
     // Executes a workload on the our hash table implementation
-    public static void executeStudent(StudentHashTable table, WorkloadPlan plan) {
+    public static void executeStudent(BitwiseHashTable table, WorkloadPlan plan) {
         Operation[] ops = plan.ops;
         for (int i = 0; i < ops.length; i++) {
             Operation op = ops[i];

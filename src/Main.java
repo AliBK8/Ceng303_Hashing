@@ -1,4 +1,7 @@
 /*
+  23050151010 - Kaan Yurtseven
+  23050111078 - Ali Burak Karaat
+
  * HASHING STRATEGY :
  * We use Double.doubleToRawLongBits() to convert doubles to 64-bit long values, preserving
  * exact bit patterns for equality. The hash function applies a 64-bit avalanche mixer (MurmurHash3
@@ -118,19 +121,19 @@ public class Main {
             BitwiseHashTable student = new BitwiseHashTable(M);
 
             // Student measurement — NO I/O between start and stop
-            Util.StopWatch swS = new Util.StopWatch();
-            swS.start();
+            Util.StopWatch sWatch = new Util.StopWatch();
+            sWatch.start();
             Workloads.executeStudent(student, plan);
-            swS.stop();
-            timesStudent[trial] = swS.elapsedNs();
+            sWatch.stop();
+            timesStudent[trial] = sWatch.elapsedNs();
 
             // 3e) Hashmap measurement
             HashMap<Double, Integer> map = new HashMap<>();
-            Util.StopWatch sWatch = new Util.StopWatch();
-            sWatch.start();
+            Util.StopWatch sWatch2 = new Util.StopWatch();
+            sWatch2.start();
             Workloads.executeHashMap(map, plan);
-            sWatch.stop();
-            timesHashMap[trial] = sWatch.elapsedNs();
+            sWatch2.stop();
+            timesHashMap[trial] = sWatch2.elapsedNs();
 
             // Note: Chain statistics for Student are only requested after build-only scenario
             // and are computed outside the timing measurements.

@@ -1,7 +1,5 @@
 public class BitwiseHashTable {
     
-    //private static final double TARGET_LOAD_FACTOR = 0.75;
-
     private static final class Node {
         final double key;
         int value;
@@ -17,7 +15,7 @@ public class BitwiseHashTable {
     private final Node[] buckets;
     private final int M;
     private int size = 0;
-
+    // Constructor
     public BitwiseHashTable(int M) {
         if (M <= 0) throw new IllegalArgumentException("\"M bust be positive\"");
         this.M = M;
@@ -26,7 +24,7 @@ public class BitwiseHashTable {
     private long toRawBits(double x) {
         return Double.doubleToRawLongBits(x);
     }
-
+    // mix64 function from MurmurHash3
     public long mix64(long z) {
         z ^= (z >>> 33);
         z *= 0xff51afd7ed558ccdL;
@@ -35,13 +33,13 @@ public class BitwiseHashTable {
         z ^= (z >>> 33);
         return z;
     }
-
+    // index function for M being a power of 2
     public  int indexPow2(double key, int M) {
         long bits = toRawBits(key);
         long mixed = mix64(bits);
         return (int) (mixed & (M - 1));
     }
-
+    // general index function for any M
     public  int indexMod(double key, int M) {
         long bits = toRawBits(key);
         long mixed = mix64(bits);
@@ -52,7 +50,7 @@ public class BitwiseHashTable {
     private static boolean equalsByRawBits(double a, double b) {
         return Double.doubleToRawLongBits(a) == Double.doubleToRawLongBits(b);
     }
-
+    // put key-value pair into the table
     public void put(double key, int value) {
         int index = indexPow2(key, M);
         Node head = buckets[index];
@@ -67,7 +65,7 @@ public class BitwiseHashTable {
         buckets[index] = new Node(key, value, head);
         size++;
     }
-
+    // get value associated with key, or null if not found
     public Integer get (double key) {
         int index = indexPow2(key, M);
         for (Node current = buckets[index]; current != null; current = current.next) {
@@ -77,7 +75,7 @@ public class BitwiseHashTable {
         }
         return null;
     }
-
+     // remove key from table, return true if removed
     public boolean remove (double key) {
         int index = indexPow2(key, M);
         Node current = buckets[index];

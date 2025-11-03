@@ -1,29 +1,29 @@
-// zincir istatikleri hesaplayici
+
 public class Stats {
     
     private Stats() {}                            
-
-    public static final class ChainStats {          
+    //Constructor  
+    public static final class ChainStats {     
         public final int maxChain;                  
         public final double meanChain;              
         public final double loadFactor;            
 
-        public ChainStats(int maxChain, double meanChain, double loadFactor) { // (7)
+        public ChainStats(int maxChain, double meanChain, double loadFactor) { 
             this.maxChain = maxChain;               
             this.meanChain = meanChain;             
             this.loadFactor = loadFactor;           
         }
     }
-
-    public static double loadFactor(int size, int capacity) {
+    // calculate load factor
+    public static double loadFactor(int size, int capacity) { 
         return (capacity == 0) ? 0.0 : ((double) size) / capacity;
     }
-
-    public static double meanChain(int size, int capacity) {
+    // calculate mean chain length
+    public static double meanChain(int size, int capacity) {  
         return loadFactor(size, capacity);
     }
-
-    public static int maxChain(StudentHashTable table) {
+    // calculate max chain length
+    public static int maxChain(BitwiseHashTable table) {  
         int M = table.capacity();
         int max = 0;
         for(int i = 0; i < M; i++) {
@@ -32,8 +32,8 @@ public class Stats {
         }
         return max;
     }
-
-    public static ChainStats compute(StudentHashTable table) {
+    // compute all chain stats
+    public static ChainStats compute(BitwiseHashTable table) { 
         int size = table.size();
         int M = table.capacity();
         int max = maxChain(table);
